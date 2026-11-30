@@ -457,7 +457,7 @@ function siteHeader(){const u=S.user&&cli(S.user);
   return `<div class="announce"><div class="wrap">${esc(S.content.announce)}</div></div>
   <header class="site"><div class="wrap">
    <button class="icon-btn burger" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-   <nav aria-label="ניווט ראשי"><a href="#about">מי אני</a><a href="#services">הטיפולים</a><a href="#offer">מבצע היכרות</a><a href="#gallery">העבודות</a><a href="#academy">האקדמיה</a></nav>
+   <nav aria-label="ניווט ראשי"><a href="#about">מי אני</a><a href="#services">הטיפולים</a><a href="#offer">מבצע היכרות</a><a href="#gallery">העבודות</a></nav>
    <a class="logo" href="#home" aria-label="Royce House"><span class="mono" aria-hidden="true"></span></a>
    <div class="hdr-end"><button class="icon-btn" data-act="acct" aria-label="${u?'התורים שלי':'התחברות'}" title="${u?'התורים שלי':'התחברות'}">${ICON.user}</button><button class="bookpill" data-act="book"><span class="mono" aria-hidden="true"></span>קביעת תור</button></div>
   </div></header>`}
@@ -533,16 +533,7 @@ function renderSite(anchor){
     <p class="ig">עוד עבודות באינסטגרם <b>${esc(C.instagram||'@royce_house_women')}</b></p>
   </div></section>
 
-  <section class="s" id="academy"><div class="wrap">
-    <div class="head"><span class="eyebrow">האקדמיה</span><span class="rule"></span><h2>לומדות מקצוע</h2><p>קורסים פרונטליים בסטודיו לנשים שרוצות להתמקצע. הפרטים לדוגמה ויוגדרו עם שני.</p></div>
-    <div class="routes">
-      <div class="route"><div class="img ph">תמונה</div><div class="body"><span class="kind">פרונטלי</span><h3>קורס החלקות</h3><p>חומרים, אבחון שיער ועבודה על מודליות.</p><div class="nums"><div><b>—</b><span>מפגשים</span></div><i></i><div><b>—</b><span>שעות</span></div></div><button class="btn btn-dark btn-sm" data-act="lead">לפרטים ←</button></div></div>
-      <div class="route"><div class="img ph">תמונה</div><div class="body"><span class="kind">פרונטלי</span><h3>השתלמות צבע</h3><p>צבע שורש, צבע מלא ותיקוני צבע.</p><div class="nums"><div><b>—</b><span>מפגשים</span></div><i></i><div><b>—</b><span>שעות</span></div></div><button class="btn btn-dark btn-sm" data-act="lead">לפרטים ←</button></div></div>
-      <div class="route soon"><div class="img ph">תמונה</div><div class="body"><span class="kind">דיגיטלי</span><h3>קורס אונליין</h3><p>ללמוד בקצב שלך. בפיתוח.</p><button class="btn btn-ghost btn-sm" disabled>בקרוב</button></div></div>
-    </div>
-  </div></section>
-
-  <section class="s alt" id="faq"><div class="wrap">
+  <section class="s" id="faq"><div class="wrap">
     <div class="head"><span class="eyebrow">שאלות</span><span class="rule"></span><h2>שאלות נפוצות</h2></div>
     <div class="faq">${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </div></section>
@@ -564,7 +555,7 @@ function renderSite(anchor){
     <span class="mono" aria-hidden="true"></span>
     <p style="margin-top:10px;opacity:.85">סטודיו לשיער ואקדמיה לנשים · ${esc(C.address)}</p>
     <div class="cols">
-      <div><h4>ניווט</h4><ul><li><a href="#services">הטיפולים</a></li><li><a href="#offer">מבצע היכרות</a></li><li><a href="#academy">האקדמיה</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul></div>
+      <div><h4>ניווט</h4><ul><li><a href="#services">הטיפולים</a></li><li><a href="#offer">מבצע היכרות</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul></div>
       <div><h4>שעות פעילות</h4><div class="hours-mini" style="justify-content:inherit">${[0,1,2,3,4,5,6].map(i=>`<span>${DAYS[i]}</span><span>${S.hours[i]?S.hours[i][0]+'–'+S.hours[i][1]:'סגור'}</span>`).join('')}</div></div>
       <div><h4>יצירת קשר</h4><ul><li style="direction:ltr">${esc(C.phone)}</li><li>וואטסאפ</li><li>אינסטגרם</li></ul></div>
     </div>
@@ -607,7 +598,7 @@ function bindCommon(){
   const wa=()=>toast('בגרסה הסופית: נפתחת שיחת וואטסאפ עם '+S.content.phone);
   ['waBtn','waCta'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=wa});
   const bg=document.getElementById('burger');if(bg)bg.onclick=()=>{const m=document.createElement('div');m.className='mnav';
-    m.innerHTML='<button class="x" aria-label="סגירה">×</button>'+[['about','מי אני'],['services','הטיפולים'],['offer','מבצע היכרות'],['gallery','העבודות'],['academy','האקדמיה'],['faq','שאלות נפוצות']].map(([h,l])=>`<a href="#${h}">${l}</a>`).join('')+`<button data-m="book" style="color:var(--gold-l)">קביעת תור</button><button data-m="acct">${S.user?'התורים שלי':'התחברות / הרשמה'}</button>`;
+    m.innerHTML='<button class="x" aria-label="סגירה">×</button>'+[['about','מי אני'],['services','הטיפולים'],['offer','מבצע היכרות'],['gallery','העבודות'],['faq','שאלות נפוצות']].map(([h,l])=>`<a href="#${h}">${l}</a>`).join('')+`<button data-m="book" style="color:var(--gold-l)">קביעת תור</button><button data-m="acct">${S.user?'התורים שלי':'התחברות / הרשמה'}</button>`;
     document.body.appendChild(m);m.querySelector('.x').onclick=()=>m.remove();m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.remove());
     m.querySelector('[data-m=book]').onclick=()=>{m.remove();startBooking()};m.querySelector('[data-m=acct]').onclick=()=>{m.remove();S.user?location.hash='account':openAuth()};};
 }
