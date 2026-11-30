@@ -231,6 +231,23 @@ footer.site .copy{border-top:1px solid rgba(247,243,234,.15);padding-top:18px;fo
 .appt-row small{color:var(--soft)}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
 .kv dt{color:var(--soft);font-size:14px}.kv dd{margin:0}
+
+/* scroll animations */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.zoom{transform:scale(1.06);transform-origin:center}
+.rv.side{transform:translateX(-36px)}
+.rv.in{opacity:1;transform:none}
+.hero .inner>*{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .inner>*:nth-child(2){animation-delay:.08s}.hero .inner>*:nth-child(3){animation-delay:.16s}.hero .inner>*:nth-child(4){animation-delay:.22s}
+.hero .inner>*:nth-child(5){animation-delay:.28s}.hero .inner>*:nth-child(6){animation-delay:.34s}.hero .inner>*:nth-child(7){animation-delay:.4s}
+.hero .inner>*:nth-child(8){animation-delay:.46s}.hero .inner>*:nth-child(9){animation-delay:.52s}.hero .inner>*:nth-child(10){animation-delay:.58s}
+@keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.scroll{animation:bob 2.4s ease-in-out infinite!important}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-bg img{will-change:transform}
+.svc,.route{transition:transform .3s,box-shadow .3s}
+@media (hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(51,36,26,.12)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.hero .inner>*,.scroll{animation:none!important}}
 .gal figure.x5{display:none}@media (min-width:900px){.gal figure.x5{display:block}}
 /* modal */
 .modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,8,.55);display:grid;place-items:end center}
@@ -563,8 +580,24 @@ function renderSite(anchor){
   </div></footer>`+tabbar();
   bindCommon();
   if(anchor&&anchor!=='home'){const el=document.getElementById(anchor);if(el)el.scrollIntoView();}else window.scrollTo(0,0);
+  initMotion();
 }
 
+
+let parallaxBound=false;
+function initMotion(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const groups=[['.head',0,''],['.about .ph-wrap',0,'zoom'],['.about .wrap>div:last-child',0,'side'],['.band .wrap>div',120,''],['.svc',70,''],['.strip .wrap',0,''],['.gal figure',80,''],['.faq details',70,''],['.cta-card',0,''],['footer.site .cols>div',100,'']];
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+  if(!io)return;
+  groups.forEach(([sel,step,kind])=>app.querySelectorAll(sel).forEach((el,i)=>{
+    if(el.getBoundingClientRect().top<innerHeight*.92)return;
+    el.classList.add('rv');if(kind)el.classList.add(kind);
+    if(step)el.style.transitionDelay=(i%4)*step+'ms';
+    io.observe(el);}));
+  if(!parallaxBound){parallaxBound=true;let tick=false;
+    addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const img=document.querySelector('.hero-bg img');if(img){const y=Math.min(scrollY,900);img.style.transform='translateY('+(y*.28)+'px) scale('+(1+y/7000)+')'}})},{passive:true});}
+}
 function renderAccount(){
   if(!S.user){location.hash='home';openAuth();return}
   document.body.className='has-tabbar';const u=cli(S.user);
